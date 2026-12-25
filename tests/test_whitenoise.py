@@ -431,6 +431,12 @@ def test_head_out_of_range_error(server, files):
     assert response.headers["Content-Range"] == f"bytes */{len(files.js_content)}"
 
 
+def test_zero_length_suffix_range_error(server, files):
+    response = server.get(files.js_url, headers={"Range": "bytes=-0"})
+    assert response.status_code == 416
+    assert response.headers["Content-Range"] == f"bytes */{len(files.js_content)}"
+
+
 @pytest.mark.parametrize(
     "range_header",
     [
