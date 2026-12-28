@@ -172,6 +172,9 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
+    if not os.path.isdir(args.root):
+        parser.error(f"root is not a directory: {args.root}")
+
     compressor = Compressor(
         extensions=args.extensions,
         use_gzip=args.use_gzip,
