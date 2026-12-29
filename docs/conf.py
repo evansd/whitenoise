@@ -33,6 +33,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.extlinks",
     "sphinx_copybutton",
+    "sphinx_llm.txt",
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -114,3 +115,13 @@ texinfo_documents = [
 git_tag = f"{version}" if version != "development" else "main"
 github_base_url = f"https://github.com/evansd/whitenoise/blob/{git_tag}/src/"
 extlinks = {"ghfile": (github_base_url + "%s", "")}
+
+# -- Options for sphinx-llm -------------------------------------------
+
+llms_txt_description = pyproject_toml_data["project"]["description"]
+llms_txt_full_build = True
+llms_txt_suppress_unknown_node_warnings = [
+    # Remove after the sphinx-markdown-builder release following 0.6.11.
+    "abbreviation",
+    "admonition",
+]
