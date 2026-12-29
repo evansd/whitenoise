@@ -171,3 +171,15 @@ class FileEntryTests(SimpleTestCase):
 
         with pytest.raises(PermissionError):
             FileEntry.stat_regular_file("file.css", stat_function)
+
+
+class ParseByteRangeTests(SimpleTestCase):
+    def test_range_unit_is_case_insensitive(self):
+        # Range unit names are case-insensitive (RFC 9110, section 14.1),
+        # so "Bytes=0-1" must be honoured like "bytes=0-1" instead of
+        # being ignored and returning the whole file.
+        assert StaticFile.parse_byte_range("bytes=0-1") == (0, 1)
+        assert StaticFile.parse_byte_range("Bytes=0-1") == (0, 1)
+        assert StaticFile.parse_byte_range("BYTES=-3") == (-3, None)
+        with pytest.raises(ValueError):
+            StaticFile.parse_byte_range("items=0-1")
