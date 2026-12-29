@@ -60,6 +60,7 @@ docs = [
   "furo>=2024.8.6",
   "sphinx>=7.4.7",
   "sphinx-copybutton>=0.5.2",
+  "sphinx-llm>=1.1",
 ]
 django52 = [ "django>=5.2a1,<6" ]
 django60 = [ "django>=6a1,<6.1; python_version>='3.12'" ]
