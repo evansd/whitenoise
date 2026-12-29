@@ -141,7 +141,13 @@ class StaticFile:
         if not sep:
             raise ValueError()
         if not start_str:
-            start = -int(end_str)
+            suffix_length = int(end_str)
+            if suffix_length == 0:
+                # A zero-length suffix range is unsatisfiable (RFC 9110
+                # §14.1.2); signal it with an inverted range so the caller
+                # returns 416 rather than the whole file.
+                return 1, 0
+            start = -suffix_length
             end = None
         else:
             start = int(start_str)
