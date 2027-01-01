@@ -95,7 +95,9 @@ class WhiteNoiseMiddleware(WhiteNoise):
             self.static_prefix = urlparse(settings.STATIC_URL or "").path
             if settings.FORCE_SCRIPT_NAME:
                 script_name = settings.FORCE_SCRIPT_NAME.rstrip("/")
-                if self.static_prefix.startswith(script_name):
+                if self.static_prefix == script_name or self.static_prefix.startswith(
+                    script_name + "/"
+                ):
                     self.static_prefix = self.static_prefix[len(script_name) :]
         self.static_prefix = ensure_leading_trailing_slash(self.static_prefix)
 

@@ -5,6 +5,9 @@ Changelog
 Unreleased
 ----------
 
+* Fix the static prefix derived from ``STATIC_URL`` when ``FORCE_SCRIPT_NAME`` is a string prefix of it but not a path prefix.
+  For example, with ``FORCE_SCRIPT_NAME = "/app"`` and ``STATIC_URL = "/application/static/"``, the prefix wrongly became ``"/lication/static/"``, so no static files were served.
+
 * Add Python 3.15 support.
 
   `PR #710 <https://github.com/evansd/whitenoise/pull/710>`__.
